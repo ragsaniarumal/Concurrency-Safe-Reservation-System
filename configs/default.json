@@ -1,0 +1,8 @@
+{
+  "database_path": "data/seatlock.db",
+  "hold_ttl_seconds": 300,
+  "busy_retry": {
+    "attempts": 8,
+    "base_delay_seconds": 0.002
+  }
+}
