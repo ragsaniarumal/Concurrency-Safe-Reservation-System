@@ -1,0 +1,50 @@
+{
+  "benchmark_type": "controlled concurrency correctness benchmark",
+  "unsafe_read_check_write": {
+    "capacity": 5,
+    "contenders": 20,
+    "reported_successes": 20,
+    "final_available_value": 4,
+    "oversold_by": 15,
+    "invariant_preserved": false
+  },
+  "atomic_transactional_path": {
+    "capacity": 5,
+    "contenders": 100,
+    "successful_holds": 5,
+    "sold_out_responses": 95,
+    "confirmed_reservations": 5,
+    "duplicate_request_detected": true,
+    "duplicate_hold_id_matches_original": true,
+    "invariant": {
+      "capacity": 5,
+      "available": 0,
+      "occupied": 5,
+      "valid": true
+    },
+    "invariant_after_duplicate": {
+      "capacity": 5,
+      "available": 0,
+      "occupied": 5,
+      "valid": true
+    }
+  },
+  "hold_expiry": {
+    "holds_created": 2,
+    "before_expiry": {
+      "capacity": 2,
+      "available": 0,
+      "occupied": 2,
+      "valid": true
+    },
+    "expired_holds": 2,
+    "after_expiry": {
+      "capacity": 2,
+      "available": 2,
+      "occupied": 0,
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 0.3385,
+  "scope_note": "The unsafe path deliberately synchronizes stale reads to expose a race. The safe path uses a real SQLite file with concurrent threads and an atomic conditional inventory update inside a write transaction. This is a correctness benchmark, not a production throughput benchmark."
+}
