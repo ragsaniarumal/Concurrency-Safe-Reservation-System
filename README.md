@@ -1,4 +1,4 @@
-# SeatLock
+# SeatLock - Concurrency-Safe Reservation System
 
 **Concurrency-safe reservation holds for scarce capacity**
 
